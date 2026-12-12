@@ -7,7 +7,7 @@ import torch
 
 from quadvbll.protocol import (EMNIST_PAIRS, FASHION_MEAN, FASHION_PAIRS, FASHION_STD, VALIDATION_FRACTION, VALIDATION_SEED)
 
-DATA = Path(__file__).resolve().parents[3] / "data"
+DATA = Path(__file__).resolve().parents[1] / "data"
 
 
 @dataclass(frozen=True)

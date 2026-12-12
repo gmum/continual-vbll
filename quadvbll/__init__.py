@@ -1,4 +1,4 @@
-"""Experiments on frozen reprezentation"""
+"""Experiments on frozen representation"""
 
 from quadvbll.protocol import DATASETS
 

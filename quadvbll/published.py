@@ -1,4 +1,4 @@
-"""re-evalution of saved historical checkpoints"""
+"""Re-evaluation of saved historical checkpoints."""
 
 import pickle
 from pathlib import Path
@@ -9,7 +9,7 @@ from quadvbll.evaluate import predict
 from quadvbll.features import quadratic_features
 from quadvbll.protocol import CODE_DIM, KKT_LIMIT
 
-RESULTS = Path(__file__).resolve().parents[2] / "results"
+RESULTS = Path(__file__).resolve().parent / "results"
 SEEDS = (0, 1, 2)
 
 
@@ -111,6 +111,36 @@ def rescore(dataset: str, seed: int) -> list[dict]:
     return rows
 
 
+def rescore_encoder_b() -> list[dict]:
+    """Rescore the joint encoder-B heads on their saved validation features."""
+    folder = RESULTS / "encoder_b"
+    if not folder.is_dir():
+        print("Encoder-B checkpoints are not included.", flush=True)
+        return []
+    rows = []
+    for dataset in ("fashion", "emnist"):
+        for seed in SEEDS:
+            saved = np.load(folder / dataset / f"seed{seed}_features.npz")
+            psi = np.asarray(saved["valid_psi"], dtype=np.float64)
+            labels = saved["valid_y"].astype(np.int64)
+            for rule, filename in (("linear", "linear"), ("map", "map"), ("joint", "quad")):
+                path = folder / dataset / f"seed{seed}_{filename}.pkl"
+                if not path.exists():
+                    print(f"{dataset} encoder B {rule} seed {seed}: not saved", flush=True)
+                    continue
+                record = _load(path)
+                name = f"{dataset} encoder B {rule} seed {seed}"
+                measured = score_saved(psi, labels, record["mean"], record.get("quad"))
+                stored = float(record["accuracy"])
+                if abs(measured - stored) > 1e-8:
+                    raise RuntimeError(
+                        f"{name} rescored {measured:.10f}, checkpoint {stored:.10f}")
+                rows.append(dict(
+                    dataset=dataset, seed=seed, encoder="B", rule=rule,
+                    accuracy=measured, kkt=float(record["kkt"]), level=str(record["level"])))
+    return rows
+
+
 def rescore_all() -> list[dict]:
     rows = []
     for dataset in ("fashion", "emnist"):
@@ -122,4 +152,10 @@ def rescore_all() -> list[dict]:
                     f"{item['dataset']} {item['rule']} seed {item['seed']}: "
                     f"{item['accuracy']:.4f} {item['level']}",
                     flush=True)
+    for item in rescore_encoder_b():
+        rows.append(item)
+        print(
+            f"{item['dataset']} encoder B {item['rule']} seed {item['seed']}: "
+            f"{item['accuracy']:.4f} {item['level']}",
+            flush=True)
     return rows

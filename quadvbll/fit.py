@@ -71,7 +71,7 @@ def _prior(n_classes: int) -> Head:
 
 
 def _extend(head: Head) -> Head:
-    # keeping old params
+    # keep old params
     return Head(
         np.vstack([head.mean, np.zeros((2, LINEAR_DIM))]),
         np.concatenate([head.variance, np.ones(2)]),

@@ -3,19 +3,12 @@
 from __future__ import annotations
 
 import random
-import sys
-from pathlib import Path
 
 import numpy as np
 import torch
 from torch import nn
 
 from quadvbll.protocol import CODE_DIM, ENCODER_BATCH, ENCODER_EPOCHS, ENCODER_LR
-
-_VBLL_ROOT = Path(__file__).resolve().parents[3] / "ALL_O" / "vbll"
-if _VBLL_ROOT.is_dir() and str(_VBLL_ROOT) not in sys.path:
-    sys.path.insert(0, str(_VBLL_ROOT))
-
 import vbll
 
 class LeNet5(nn.Module):
