@@ -51,6 +51,8 @@ The repository includes two complementary notebooks:
 1. **Checkpoint verification:** rescores the saved encoder-A and encoder-B heads in `quadvbll/results/`
 2. **Full reproduction:** trains the task-0 encoder and fits the last-layer rules from scratch
 
+Encoder checkpoints are stored in the [release](https://github.com/gmum/continual-vbll/releases/tag/v1.0.0). Unpack the archives into quadvbll/results/ before running the checkpoint notebook.
+
 Both use a 90/10 training/validation split and a separate official test set. Pixel-based methods use a 64/16/20 train/validation/test split. They are not included in this repository: they only check when a quadratic head is applicable, which is not the main point of the paper. 
 
 ## Authors
