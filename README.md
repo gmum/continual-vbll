@@ -7,9 +7,6 @@
 
 </div>
 
-## Overview
-
-This repository contains the code and experiments for our study of quadratic last-layer classifiers.
 
 We ask a simple question: **when does a quadratic classifier improve over a linear one, and how does this depend on the representation it receives?**
 
